@@ -1,2 +1,2 @@
 # jenkin-practice
-praktisan ni tito rons
+praktisan ni tito rons naka public wag mag lagay ng password mga katungaks
