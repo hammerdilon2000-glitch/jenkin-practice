@@ -8,7 +8,7 @@ pipeline {
     stages {
         stage('Hello from GitHub') {
             steps {
-                echo 'Version 1: triggers added'
+                echo 'Version 1: I DID NOT CLICK THE BUILD NOW!!!!!!!!!!'
                 sh 'ls -la'
             }
         }
