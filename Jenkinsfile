@@ -4,7 +4,7 @@ pipeline {
     stages {
         stage('Hello from GitHub') {
             steps {
-                echo 'Tito Rons change it from GitHub repo!!! ito ka boy ,,!,, '
+                echo 'Tito Rons change it from GitHub repo!!! DONE DONE DONE DONE'
                 sh 'ls -la'
                 sh 'cat README.md'
             }
