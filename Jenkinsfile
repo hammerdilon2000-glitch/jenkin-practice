@@ -1,12 +1,15 @@
 pipeline {
     agent any
 
+    triggers {
+        pollSCM('H/2 * * * *')
+    }
+
     stages {
         stage('Hello from GitHub') {
             steps {
-                echo 'Tito Rons change it from GitHub repo!!! DONE DONE DONE DONE'
+                echo 'Version 1: triggers added'
                 sh 'ls -la'
-                sh 'cat README.md'
             }
         }
     }
