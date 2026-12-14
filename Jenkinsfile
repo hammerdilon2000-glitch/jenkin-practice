@@ -9,7 +9,8 @@ pipeline {
         stage('Build image') {
             steps {
                 echo "Building image ${IMAGE}"
-                sh "docker build -t ${IMAGE} ."
+                // Pass the image name into the Dockerfile's BUILD_INFO
+                sh "docker build --build-arg BUILD_INFO=${IMAGE} -t ${IMAGE} ."
             }
         }
         stage('Test image') {
@@ -18,7 +19,9 @@ pipeline {
                 sh "docker run --rm ${IMAGE} grep -q 'Hello from my Jenkins pipeline' /usr/share/nginx/html/index.html"
                 // Make sure no stray EOF marker ended up in the page
                 sh "! docker run --rm ${IMAGE} grep -q 'EOF' /usr/share/nginx/html/index.html"
-                echo 'Test passed: page found inside the image'
+                // Check that version.txt names this exact build
+                sh "docker run --rm ${IMAGE} grep -q '${IMAGE}' /usr/share/nginx/html/version.txt"
+                echo 'Test passed: page and version.txt look good'
             }
         }
         stage('Deploy') {
