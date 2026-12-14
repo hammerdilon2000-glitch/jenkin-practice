@@ -13,6 +13,7 @@ pipeline {
         stage('Build') {
             steps {
                 echo "Building branch: ${env.BRANCH_NAME}"
+                echo 'New Login feature is here'
             }
         }
         stage('Test') {
