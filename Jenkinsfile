@@ -1,22 +1,39 @@
 pipeline {
     agent any
 
+    // Polling: check GitHub every 2 minutes for new commits.
+    // Turned off because the Multibranch job scans the repo itself.
+    /*
     triggers {
         pollSCM('H/2 * * * *')
     }
+    */
 
     stages {
-        stage('Hello from GitHub') {
+        stage('Build') {
             steps {
-                echo 'Version 1: I DID NOT CLICK THE BUILD NOW!!!!!!!!!!'
-                sh 'ls -la'
+                echo "Building branch: ${env.BRANCH_NAME}"
+            }
+        }
+        stage('Test') {
+            steps {
+                echo "Testing ${env.BRANCH_NAME}..."
+            }
+        }
+        stage('Deploy') {
+            // Only deploy from main. Feature branches build and test only.
+            when {
+                branch 'main'
+            }
+            steps {
+                echo "Deploying ${env.BRANCH_NAME} to PRODUCTION 🚀"
             }
         }
     }
 
     post {
         always {
-            echo "Build #${env.BUILD_NUMBER} of ${env.JOB_NAME} is done."
+            echo "Done: ${env.JOB_NAME} #${env.BUILD_NUMBER}"
         }
     }
 }
