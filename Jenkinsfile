@@ -16,6 +16,8 @@ pipeline {
             steps {
                 // Check that our page is inside the image
                 sh "docker run --rm ${IMAGE} grep -q 'Hello from my Jenkins pipeline' /usr/share/nginx/html/index.html"
+                // Make sure no stray EOF marker ended up in the page
+                sh "! docker run --rm ${IMAGE} grep -q 'EOF' /usr/share/nginx/html/index.html"
                 echo 'Test passed: page found inside the image'
             }
         }
