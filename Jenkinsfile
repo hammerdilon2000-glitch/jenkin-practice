@@ -1,40 +1,40 @@
 pipeline {
     agent any
 
-    // Polling: check GitHub every 2 minutes for new commits.
-    // Turned off because the Multibranch job scans the repo itself.
-    /*
-    triggers {
-        pollSCM('H/2 * * * *')
+    environment {
+        IMAGE = "practice-web:${env.BRANCH_NAME}-${env.BUILD_NUMBER}"
     }
-    */
 
     stages {
-        stage('Build') {
+        stage('Build image') {
             steps {
-                echo "Building branch: ${env.BRANCH_NAME}"
-                echo 'New Login feature is here'
+                echo "Building image ${IMAGE}"
+                sh "docker build -t ${IMAGE} ."
             }
         }
-        stage('Test') {
+        stage('Test image') {
             steps {
-                echo "Testing ${env.BRANCH_NAME}..."
+                // Check that our page is inside the image
+                sh "docker run --rm ${IMAGE} grep -q 'Hello from my Jenkins pipeline' /usr/share/nginx/html/index.html"
+                echo 'Test passed: page found inside the image'
             }
         }
         stage('Deploy') {
-            // Only deploy from main. Feature branches build and test only.
+            // Only main gets deployed
             when {
                 branch 'main'
             }
             steps {
-                echo "Deploying ${env.BRANCH_NAME} to PRODUCTION 🚀"
+                sh 'docker rm -f practice-web || true'
+                sh "docker run -d --name practice-web -p 8081:80 ${IMAGE}"
+                echo 'Deployed! Open http://localhost:8081'
             }
         }
     }
 
     post {
         always {
-            echo "Done: ${env.JOB_NAME} #${env.BUILD_NUMBER}"
+            sh 'docker images practice-web'
         }
     }
 }
