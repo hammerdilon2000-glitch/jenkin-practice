@@ -41,5 +41,10 @@ pipeline {
         always {
             sh 'docker images practice-web'
         }
+        failure {
+            echo "❌ Build failed, nothing was deployed. Removing broken image ${IMAGE}"
+            // || true: don't fail again if the image was never built
+            sh "docker rmi ${IMAGE} || true"
+        }
     }
 }
