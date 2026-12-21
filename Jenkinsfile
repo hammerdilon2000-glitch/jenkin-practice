@@ -31,7 +31,7 @@ pipeline {
             }
             steps {
                 sh 'docker rm -f practice-web || true'
-                sh "docker run -d --name practice-web -p 8081:80 ${IMAGE}"
+                sh "docker run -d --restart unless-stopped --name practice-web -p 8081:80 ${IMAGE}"
                 echo 'Deployed! Open http://localhost:8081'
             }
         }
